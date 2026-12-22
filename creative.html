@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Abeer Khaled Abdelhay — Customer Service & Social Media Specialist, E-commerce Operations and Graphic Designer based in Gharbia, Egypt." />
+<link rel="icon" href="data:," />
+<title>Abeer Khaled Abdelhay — Creative Portfolio</title>
+<script>document.documentElement.className += " js";</script>
+<style>
+  :root{
+    --navy:#07142e;
+    --navy-2:#0a1c40;
+    --navy-3:#0e2452;
+    --blue:#1457ff;
+    --blue-soft:#4d82ff;
+    --yellow:#ffd51e;
+    --ink:#f4f7ff;
+    --muted:#b9c6e4;
+    --muted-2:#8fa3cc;
+    --line:rgba(143,171,235,.22);
+    --card:rgba(16,38,84,.55);
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--navy);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  ::selection{background:var(--yellow);color:var(--navy)}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:6px}
+  button{min-height:2rem}
+
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+  /* ---------- Nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(7,20,46,.86);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;gap:20px;min-height:64px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:.01em}
+  .brand-mark{
+    width:40px;height:40px;flex:0 0 40px;border-radius:12px;
+    background:var(--yellow);color:var(--navy);
+    display:grid;place-items:center;font-weight:900;font-size:15px;
+    transform:rotate(-6deg);
+  }
+  .brand small{display:block;font-weight:600;color:var(--muted-2);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  .nav-links{margin-left:auto;display:flex;align-items:center;gap:4px}
+  .nav-links a{
+    text-decoration:none;color:var(--muted);font-weight:600;font-size:14.5px;
+    padding:10px 13px;border-radius:999px;transition:color .2s,background .2s;
+  }
+  .nav-links a:hover{color:var(--ink);background:rgba(20,87,255,.18)}
+  .nav-links a.nav-cta{background:var(--blue);color:#fff;margin-left:8px}
+  .nav-links a.nav-cta:hover{background:var(--blue-soft)}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:76px 0 84px}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(rgba(77,130,255,.07) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(77,130,255,.07) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 30%,#000 30%,transparent 75%);
+            mask-image:radial-gradient(ellipse 90% 80% at 50% 30%,#000 30%,transparent 75%);
+  }
+  .glow{
+    position:absolute;width:560px;height:560px;border-radius:50%;pointer-events:none;
+    left:0;top:0;margin:-280px 0 0 -280px;
+    background:radial-gradient(circle,rgba(20,87,255,.34) 0%,rgba(20,87,255,.12) 42%,transparent 68%);
+    transform:translate(70vw,180px);
+    will-change:transform;
+  }
+  .hero-grid{
+    position:relative;display:grid;grid-template-columns:1.15fr .85fr;
+    gap:56px;align-items:center;
+  }
+  .status{
+    display:inline-flex;align-items:center;gap:9px;
+    border:1px solid var(--line);border-radius:999px;padding:7px 15px 7px 12px;
+    font-size:13.5px;font-weight:600;color:var(--muted);background:rgba(10,28,64,.6);
+  }
+  .status .dot{width:9px;height:9px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 0 rgba(255,213,30,.55);animation:pulse 2.2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(255,213,30,0)}100%{box-shadow:0 0 0 0 rgba(255,213,30,0)}}
+  h1{
+    font-size:clamp(44px,7vw,76px);line-height:1.02;letter-spacing:-.025em;
+    margin:26px 0 0;font-weight:900;
+  }
+  h1 .hl{position:relative;white-space:nowrap;color:var(--yellow)}
+  .hero-role{
+    margin:22px 0 0;font-size:clamp(18px,2.6vw,23px);font-weight:700;line-height:1.45;color:var(--ink);
+    max-width:34ch;
+  }
+  .hero-role span{color:var(--blue-soft)}
+  .hero-sub{margin:16px 0 0;color:var(--muted);font-size:16.5px;max-width:56ch}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:15.5px;
+    padding:14px 26px;border-radius:999px;transition:transform .2s,background .2s,color .2s,border-color .2s;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-primary{background:var(--yellow);color:var(--navy)}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-ghost{border:1.5px solid var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--blue-soft);transform:translateY(-2px)}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:36px;color:var(--muted);font-size:14.5px;font-weight:600}
+  .hero-meta span{display:inline-flex;align-items:center;gap:8px}
+  .hero-meta svg{flex:0 0 auto}
+
+  /* Profile card */
+  .card-scene{perspective:1100px}
+  .profile-card{
+    position:relative;border-radius:28px;padding:34px 32px 30px;
+    background:linear-gradient(155deg,var(--navy-3),var(--navy-2) 60%);
+    border:1px solid rgba(143,171,235,.35);
+    box-shadow:0 34px 70px rgba(0,0,0,.5);
+    transform-style:preserve-3d;will-change:transform;
+    transition:transform .35s ease;
+  }
+  .profile-card::before{
+    content:"";position:absolute;inset:0;border-radius:28px;pointer-events:none;
+    background:radial-gradient(420px circle at var(--mx,80%) var(--my,0%),rgba(255,213,30,.14),transparent 55%);
+  }
+  .pc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;transform:translateZ(38px)}
+  .monogram{
+    width:92px;height:92px;border-radius:26px;display:grid;place-items:center;
+    background:linear-gradient(140deg,var(--blue),#0a2f9e);
+    font-size:36px;font-weight:900;letter-spacing:-.02em;color:#fff;
+    box-shadow:0 16px 34px rgba(20,87,255,.45);
+  }
+  .pc-badge{
+    background:var(--yellow);color:var(--navy);font-weight:900;font-size:12px;
+    letter-spacing:.07em;text-transform:uppercase;padding:7px 12px;border-radius:999px;transform:rotate(3deg);
+  }
+  .pc-name{margin:24px 0 0;font-size:27px;font-weight:900;letter-spacing:-.015em;line-height:1.15;transform:translateZ(30px)}
+  .pc-role{margin:8px 0 0;color:var(--muted);font-size:15px;font-weight:600;transform:translateZ(24px)}
+  .pc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;transform:translateZ(26px)}
+  .pc-chips span{
+    font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;
+    border:1px solid var(--line);color:var(--ink);background:rgba(20,87,255,.14);
+  }
+  .pc-chips span:nth-child(2){background:rgba(255,213,30,.14);border-color:rgba(255,213,30,.4)}
+  .pc-rows{margin-top:26px;border-top:1px dashed var(--line);padding-top:20px;display:grid;gap:11px;transform:translateZ(20px)}
+  .pc-rows div{display:flex;justify-content:space-between;gap:16px;font-size:14.5px}
+  .pc-rows dt{color:var(--muted-2);font-weight:600}
+  .pc-rows dd{margin:0;font-weight:700;text-align:right;overflow-wrap:anywhere}
+  .pc-rows a{color:var(--yellow);text-decoration:none}
+  .pc-rows a:hover{text-decoration:underline}
+
+  /* ---------- Marquee ---------- */
+  .marquee-wrap{overflow:hidden;padding:14px 0;margin:-14px 0}
+  .marquee{
+    overflow:hidden;background:var(--yellow);color:var(--navy);
+    transform:rotate(-1.1deg);width:calc(100% + 12px);margin-left:-6px;
+    border-top:3px solid var(--navy);border-bottom:3px solid var(--navy);
+  }
+  .marquee-track{display:flex;width:max-content;animation:scroll 26s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee-track ul{
+    display:flex;align-items:center;gap:34px;margin:0;padding:13px 17px 13px 34px;list-style:none;
+    font-weight:900;font-size:16px;letter-spacing:.02em;white-space:nowrap;text-transform:uppercase;
+  }
+  .marquee-track li{display:flex;align-items:center;gap:34px}
+  .marquee-track li::after{content:"✦";font-size:13px}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ---------- Sections ---------- */
+  section{padding:92px 0 8px}
+  .sec-head{display:flex;align-items:flex-end;gap:22px;margin-bottom:44px;flex-wrap:wrap}
+  .sec-num{
+    font-size:15px;font-weight:900;color:var(--navy);background:var(--yellow);
+    width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:0 0 44px;
+    transform:rotate(-5deg);
+  }
+  h2{font-size:clamp(30px,4.6vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0;font-weight:900}
+  .sec-head p{margin:0 0 4px;color:var(--muted);max-width:52ch;font-size:16px}
+
+  .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+  .js .reveal.in{opacity:1;transform:none}
+  @media print{.js .reveal{opacity:1 !important;transform:none !important}.bar i{width:var(--w) !important}#toTop{display:none !important}}
+  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+  .about-text p{margin:0 0 18px;color:var(--muted);font-size:17px}
+  .about-text p strong{color:var(--ink)}
+  .about-text p:first-child{font-size:19px;color:var(--ink)}
+  .tools-line{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .tools-line span{font-size:13.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:6px 13px;color:var(--muted)}
+  .highlights{display:grid;gap:16px}
+  .highlight{
+    display:flex;gap:18px;padding:24px;border-radius:var(--radius);
+    background:var(--card);border:1px solid var(--line);
+    transition:transform .25s,border-color .25s;
+  }
+  .highlight:hover{transform:translateY(-3px);border-color:rgba(255,213,30,.55)}
+  .highlight .h-num{font-size:26px;font-weight:900;color:var(--yellow);line-height:1.1;flex:0 0 auto}
+  .highlight h3{margin:0 0 5px;font-size:17px;line-height:1.35}
+  .highlight p{margin:0;color:var(--muted);font-size:15px}
+
+  /* Experience timeline */
+  .timeline{position:relative;margin:0;padding:0 0 0 34px;list-style:none}
+  .timeline::before{
+    content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;
+    background:linear-gradient(var(--yellow),var(--blue) 55%,rgba(20,87,255,.15));
+    border-radius:2px;
+  }
+  .job{position:relative;padding-bottom:26px}
+  .job:last-child{padding-bottom:0}
+  .job::before{
+    content:"";position:absolute;left:-34px;top:30px;width:20px;height:20px;border-radius:50%;
+    background:var(--navy);border:4px solid var(--blue);box-sizing:border-box;
+  }
+  .job:first-child::before{border-color:var(--yellow);box-shadow:0 0 0 6px rgba(255,213,30,.16)}
+  .job-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 28px;transition:transform .25s,border-color .25s;
+  }
+  .job-card:hover{transform:translateX(5px);border-color:rgba(77,130,255,.6)}
+  .job-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+  .job h3{margin:0;font-size:20px;line-height:1.3;letter-spacing:-.01em}
+  .job .org{color:var(--yellow);font-weight:800;font-size:15px}
+  .job ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+  .job li{position:relative;padding-left:22px;color:var(--muted);font-size:15.5px}
+  .job li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;border-radius:2px;background:var(--blue-soft);transform:rotate(45deg)}
+
+  /* Skills */
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .skill-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+    transition:transform .25s,border-color .25s;
+  }
+  .skill-card:hover{transform:translateY(-4px);border-color:rgba(255,213,30,.5)}
+  .skill-icon{
+    width:48px;height:48px;border-radius:15px;display:grid;place-items:center;margin-bottom:18px;
+    background:rgba(20,87,255,.2);color:var(--blue-soft);
+  }
+  .skill-card:nth-child(even) .skill-icon{background:rgba(255,213,30,.16);color:var(--yellow)}
+  .skill-card h3{margin:0 0 16px;font-size:18.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .chips li{
+    font-size:13.5px;font-weight:600;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:5px 12px;
+    transition:color .2s,border-color .2s,background .2s;
+  }
+  .chips li:hover{color:var(--navy);background:var(--yellow);border-color:var(--yellow)}
+
+  /* Education / certs / languages */
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;align-items:start}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .panel h3{margin:0 0 20px;font-size:19px;display:flex;align-items:center;gap:11px}
+  .panel h3 .p-ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,213,30,.16);color:var(--yellow);flex:0 0 38px}
+  .degree{padding:16px 0;border-top:1px dashed var(--line)}
+  .degree:first-of-type{border-top:0;padding-top:2px}
+  .degree h4{margin:0;font-size:16.5px;line-height:1.4}
+  .degree p{margin:5px 0 0;color:var(--muted);font-size:14.5px}
+  .tag{
+    display:inline-block;margin-top:9px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--yellow);border:1px solid rgba(255,213,30,.45);border-radius:999px;padding:3px 10px;
+  }
+  .certs{margin:0;padding:0;list-style:none;display:grid;gap:0}
+  .certs li{
+    display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line);
+    color:var(--muted);font-size:15px;font-weight:600;
+  }
+  .certs li:first-child{border-top:0;padding-top:2px}
+  .certs svg{flex:0 0 auto;margin-top:3px;color:var(--yellow)}
+  .lang{margin-bottom:28px}
+  .lang:last-child{margin-bottom:4px}
+  .lang-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:11px}
+  .lang-head strong{font-size:17px}
+  .lang-head span{color:var(--muted);font-size:13.5px;font-weight:700;text-align:right}
+  .bar{height:12px;border-radius:999px;background:rgba(143,171,235,.16);overflow:hidden}
+  .bar i{
+    display:block;height:100%;width:var(--w);border-radius:999px;
+    background:linear-gradient(90deg,var(--blue),var(--blue-soft));
+    transition:width 1.3s cubic-bezier(.22,.8,.3,1) .15s;
+  }
+  .bar.yellow i{background:linear-gradient(90deg,#e6b800,var(--yellow))}
+  .js .reveal:not(.in) .bar i{width:0}
+  .lang-note{margin:18px 0 0;color:var(--muted-2);font-size:13.5px}
+
+  /* Contact */
+  .contact{padding-bottom:96px}
+  .contact-box{
+    position:relative;overflow:hidden;border-radius:30px;padding:56px;
+    background:linear-gradient(140deg,var(--blue) 0%,#0a2f9e 72%);
+    box-shadow:0 34px 70px rgba(10,47,158,.4);
+  }
+  .contact-box::after{
+    content:"";position:absolute;width:420px;height:420px;border-radius:50%;
+    right:-150px;top:-190px;border:56px solid rgba(255,213,30,.28);pointer-events:none;
+  }
+  .contact-box h2{color:#fff;max-width:16ch;position:relative;z-index:1}
+  .contact-box>p{color:#d6e2ff;font-size:17px;max-width:56ch;margin:18px 0 0;position:relative;z-index:1}
+  .contact-cards{
+    position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px;
+  }
+  .contact-card{
+    display:block;text-decoration:none;background:rgba(7,20,46,.42);border:1px solid rgba(255,255,255,.24);
+    border-radius:18px;padding:22px;transition:transform .25s,background .25s;min-height:44px;
+  }
+  .contact-card:hover{transform:translateY(-4px);background:rgba(7,20,46,.62)}
+  .contact-card small{display:block;color:#bcd0ff;font-weight:800;font-size:12px;letter-spacing:.09em;text-transform:uppercase;margin-bottom:7px}
+  .contact-card strong{font-size:16.5px;color:#fff;overflow-wrap:anywhere;line-height:1.4;display:block}
+  footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted-2);font-size:14px}
+  .foot{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+  .foot a{color:var(--muted);text-decoration:none;font-weight:600;padding:6px 0;display:inline-block}
+  .foot a:hover{color:var(--yellow)}
+
+  #toTop{
+    position:fixed;right:22px;z-index:60;width:52px;height:52px;border-radius:50%;
+    bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    border:0;cursor:pointer;background:var(--yellow);color:var(--navy);
+    display:none;place-items:center;box-shadow:0 14px 32px rgba(0,0,0,.45);
+  }
+  #toTop.show{display:grid;animation:pop .3s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  #toTop:hover{transform:translateY(-3px)}
+
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:48px}
+    .profile-card{max-width:520px}
+    .about-grid{grid-template-columns:1fr;gap:36px}
+    .skills-grid{grid-template-columns:repeat(2,1fr)}
+    .edu-grid{grid-template-columns:1fr 1fr}
+    .contact-cards{grid-template-columns:1fr}
+    .contact-box{padding:40px 30px}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 18px}
+    .nav-links a:not(.nav-cta){display:none}
+    .brand small{display:none}
+    .hero{padding:48px 0 64px}
+    h1{font-size:clamp(40px,12.5vw,54px)}
+    section{padding:64px 0 4px}
+    .skills-grid,.edu-grid{grid-template-columns:1fr}
+    .timeline{padding-left:28px}
+    .job::before{left:-28px}
+    .job-card{padding:22px 20px}
+    .panel{padding:24px 20px}
+    .profile-card{padding:28px 24px 24px}
+    .contact{padding-bottom:72px}
+    .contact-box{padding:34px 22px;border-radius:24px}
+    .btn{padding:13px 22px}
+    #toTop{right:16px;width:48px;height:48px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    .reveal{opacity:1;transform:none}
+    .bar i{width:var(--w)}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="Abeer Khaled Abdelhay — back to top">
+      <span class="brand-mark" aria-hidden="true">AK</span>
+      <span>Abeer Khaled<small>Creative Portfolio</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a class="nav-cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero" id="hero">
+    <div class="glow" id="glow" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="status"><span class="dot" aria-hidden="true"></span>Open to remote work &amp; relocation to Saudi Arabia / GCC</span>
+        <h1>Abeer Khaled<br /><span class="hl">Abdelhay</span></h1>
+        <p class="hero-role">Customer Service &amp; Social Media Specialist <span>|</span> E-commerce Operations <span>|</span> Graphic Designer</p>
+        <p class="hero-sub">I keep customers happy, orders moving and brands looking sharp — from inbox and order confirmation to courier follow-up, inventory reporting and social media design.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="mailto:abeerkholio38@gmail.com">Email me
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#experience">See my experience</a>
+        </div>
+        <div class="hero-meta">
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffd51e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            Gharbia, Egypt
+          </span>
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffd51e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+            +20 106 188 7184
+          </span>
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffd51e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            Arabic (native) · English (B1)
+          </span>
+        </div>
+      </div>
+
+      <div class="card-scene">
+        <div class="profile-card" id="profileCard">
+          <div class="pc-top">
+            <div class="monogram" aria-hidden="true">AK</div>
+            <span class="pc-badge">Portfolio</span>
+          </div>
+          <p class="pc-name">Abeer Khaled Abdelhay</p>
+          <p class="pc-role">Customer Service &amp; Social Media Specialist · E-commerce Operations · Graphic Designer</p>
+          <div class="pc-chips">
+            <span>Customer care</span><span>Social media</span><span>E-commerce</span><span>Design</span>
+          </div>
+          <dl class="pc-rows">
+            <div><dt>Based in</dt><dd>Gharbia, Egypt</dd></div>
+            <div><dt>Open to</dt><dd>Remote · Saudi Arabia / GCC</dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:abeerkholio38@gmail.com">abeerkholio38@gmail.com</a></dd></div>
+            <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/abeer-khaled" target="_blank" rel="noopener">linkedin.com/in/abeer-khaled</a></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap"><div class="marquee" aria-label="Specialties">
+    <div class="marquee-track">
+      <ul>
+        <li>Customer Service</li><li>Social Media</li><li>E-commerce Operations</li>
+        <li>Order Management</li><li>Graphic Design</li><li>Community Management</li>
+        <li>Product Listing</li><li>Reporting &amp; Excel</li>
+      </ul>
+      <ul aria-hidden="true">
+        <li>Customer Service</li><li>Social Media</li><li>E-commerce Operations</li>
+        <li>Order Management</li><li>Graphic Design</li><li>Community Management</li>
+        <li>Product Listing</li><li>Reporting &amp; Excel</li>
+      </ul>
+    </div>
+  </div></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num" aria-hidden="true">01</span>
+        <h2>About me</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>Customer Service and Social Media Specialist with hands-on experience in <strong>e-commerce operations, order management and graphic design</strong>.</p>
+          <p>I currently manage customer communication on Facebook and Instagram, order confirmation, returns and exchanges, courier follow-up and inventory reporting for a footwear brand. I am also experienced in product listing for Amazon and Saudi e-commerce stores, social media content creation, community management and content moderation.</p>
+          <p>Known for <strong>attention to detail, fast response time and accurate reporting</strong> — the combination that keeps customers confident and operations running cleanly.</p>
+          <div class="tools-line" aria-label="Core tools">
+            <span>Meta Business Suite</span><span>Microsoft Excel</span><span>Google Sheets</span>
+            <span>Adobe Photoshop</span><span>Illustrator</span><span>Canva</span>
+          </div>
+        </div>
+        <div class="highlights">
+          <article class="highlight reveal">
+            <span class="h-num" aria-hidden="true">01</span>
+            <div>
+              <h3>Selected for a Dubai-based brand</h3>
+              <p>Chosen after interview for a role with a Dubai-based capsule brand.</p>
+            </div>
+          </article>
+          <article class="highlight reveal d1">
+            <span class="h-num" aria-hidden="true">02</span>
+            <div>
+              <h3>Several brands, not one page</h3>
+              <p>Manages social media for several brands — inboxes, comments, stories and captions across pages.</p>
+            </div>
+          </article>
+          <article class="highlight reveal d2">
+            <span class="h-num" aria-hidden="true">03</span>
+            <div>
+              <h3>Checked against the spec</h3>
+              <p>Document conversion checked against each client&rsquo;s specification, detail by detail.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num" aria-hidden="true">02</span>
+        <h2>Experience</h2>
+        <p>Nine roles across customer care, e-commerce, social media, design, document formatting and teaching.</p>
+      </div>
+      <ol class="timeline">
+        <li class="job reveal"><div class="job-card">
+          <div class="job-head"><h3>Customer Service &amp; E-commerce Operations Specialist</h3><span class="org">Rocket Footwear · Egypt</span></div>
+          <ul>
+            <li>Manage the Facebook and Instagram inbox and comments, responding quickly and professionally.</li>
+            <li>Confirm online orders and handle returns and exchanges end to end.</li>
+            <li>Coordinate shipments with the courier (Bosta) and contact customers who refuse delivery to recover orders.</li>
+            <li>Prepare daily collection reports, inventory sheets and weekly performance reports in Excel.</li>
+            <li>Create Amazon product listings via Excel templates, with a size and fit guide for each product.</li>
+          </ul>
+        </div></li>
+
+        <li class="job reveal"><div class="job-card">
+          <div class="job-head"><h3>E-commerce &amp; Digital Marketing Specialist</h3><span class="org">Saudi Arabia-based e-commerce websites · Remote</span></div>
+          <ul>
+            <li>Uploaded and managed product listings — titles, descriptions, prices and images.</li>
+            <li>Organized categories and kept catalog content consistent.</li>
+            <li>Online marketing, data entry and record keeping, working to deadlines.</li>
+          </ul>
+        </div></li>
+
+        <li class="job reveal"><div class="job-card">
+          <div class="job-head"><h3>Customer Support &amp; Social Media Moderator</h3><span class="org">Develop (marketing agency) · Cairo</span></div>
+          <ul>
+            <li>Responded to messages and inquiries; moderated and replied to comments across platforms.</li>
+            <li>Created and published stories and wrote captions aligned with the content strategy.</li>
+            <li>Managed several pages for the agency and other brands.</li>
+          </ul>
+        </div></li>
+
+        <li class="job reveal"><div class="job-card">
+          <div class="job-head"><h3>Marketing</h3><span class="org">RIDEY (car company)</span></div>
+          <ul><li>Handled marketing for RIDEY.</li></ul>
+        </div></li>
+
+        <li class="job reveal"><div class="job-card">
+          <div class="job-head"><h3>Marketing &amp; Client Relations</h3><span class="org">Dubai-based capsule brand · Remote</span></div>
+          <ul><li>Selected after interview; the offer was not taken up.</li></ul>
+        </div></li>
+
+        <li class="job reveal"><div class="job-card">
+          <div class="job-head"><h3>Social Media Manager</h3></div>
+          <ul>
+            <li>Planned and scheduled content, posts and stories with a content calendar.</li>
+            <li>Designed posts, stories and promotional visuals.</li>
+            <li>Managed customer messages and comments.</li>
+          </ul>
+        </div></li>
+
+        <li class="job reveal"><div class="job-card">
+          <div class="job-head"><h3>Graphic Designer</h3><span class="org">Freelance</span></div>
+          <ul>
+            <li>Designed restaurant menus, logos and branding materials.</li>
+            <li>Built visual identities and social media designs following brand guidelines.</li>
+          </ul>
+        </div></li>
+
+        <li class="job reveal"><div class="job-card">
+          <div class="job-head"><h3>Document Formatting Specialist</h3><span class="org">Freelance</span></div>
+          <ul>
+            <li>Convert PDF files into fully formatted, editable Word documents.</li>
+            <li>Format translated Arabic and Farsi documents to client style guides using macros.</li>
+          </ul>
+        </div></li>
+
+        <li class="job reveal"><div class="job-card">
+          <div class="job-head"><h3>ICT Teacher</h3><span class="org">Capital International School &amp; Al-Orman School · Tanta</span></div>
+          <ul>
+            <li>Delivered ICT lessons with presentations, learning materials and interactive activities.</li>
+            <li>Contributed content to the school media team.</li>
+          </ul>
+        </div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num" aria-hidden="true">03</span>
+        <h2>Core skills</h2>
+        <p>Six groups that cover the full journey — from the first customer message to the final report.</p>
+      </div>
+      <div class="skills-grid">
+        <article class="skill-card reveal">
+          <div class="skill-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+          <h3>Customer Service</h3>
+          <ul class="chips">
+            <li>Customer support</li><li>Live chat &amp; inbox management</li><li>Complaint handling</li>
+            <li>Order confirmation</li><li>Returns &amp; exchanges</li><li>Customer retention</li><li>Failed-delivery follow-up</li>
+          </ul>
+        </article>
+
+        <article class="skill-card reveal d1">
+          <div class="skill-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></div>
+          <h3>Social Media</h3>
+          <ul class="chips">
+            <li>Community management</li><li>Content moderation</li><li>Comment management</li>
+            <li>Content calendar</li><li>Post scheduling</li><li>Caption writing</li><li>Meta Business Suite</li>
+          </ul>
+        </article>
+
+        <article class="skill-card reveal d2">
+          <div class="skill-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
+          <h3>E-commerce</h3>
+          <ul class="chips">
+            <li>Order management</li><li>Fulfilment</li><li>Shipping &amp; courier coordination</li>
+            <li>Inventory</li><li>Product listing</li><li>Amazon listing templates</li>
+            <li>Product descriptions</li><li>Catalog management</li><li>Data entry</li>
+          </ul>
+        </article>
+
+        <article class="skill-card reveal">
+          <div class="skill-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div>
+          <h3>Reporting</h3>
+          <ul class="chips">
+            <li>Microsoft Excel</li><li>Google Sheets</li><li>Daily &amp; weekly reports</li>
+            <li>Inventory sheets</li><li>Data accuracy</li>
+          </ul>
+        </article>
+
+        <article class="skill-card reveal d1">
+          <div class="skill-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="8.5" cy="9" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8" r="1.4" fill="currentColor" stroke="none"/><circle cx="16.5" cy="14" r="1.4" fill="currentColor" stroke="none"/><path d="M12 22c1.5-2.6-.5-4.4 1.8-5.4 1.7-.7 3.4.4 4.7-1"/></svg></div>
+          <h3>Design</h3>
+          <ul class="chips">
+            <li>Adobe Photoshop</li><li>Illustrator</li><li>InDesign</li><li>Canva</li><li>CapCut</li>
+            <li>Social media design</li><li>Brand identity</li><li>Logo &amp; menu design</li>
+          </ul>
+        </article>
+
+        <article class="skill-card reveal d2">
+          <div class="skill-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></div>
+          <h3>Tools</h3>
+          <ul class="chips">
+            <li>Microsoft Word</li><li>PowerPoint</li><li>Access</li><li>Google Workspace</li>
+            <li>Zoom</li><li>Word macros</li><li>ChatGPT &amp; AI tools</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num" aria-hidden="true">04</span>
+        <h2>Education &amp; more</h2>
+      </div>
+      <div class="edu-grid">
+        <article class="panel reveal">
+          <h3><span class="p-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg></span>Education</h3>
+          <div class="degree">
+            <h4>Diploma in Educational Technology</h4>
+            <p>Faculty of Specific Education, Tanta University</p>
+            <span class="tag">In progress</span>
+          </div>
+          <div class="degree">
+            <h4>Bachelor&rsquo;s Degree in Specific Education — Educational Technology</h4>
+            <p>Mansoura University</p>
+            <span class="tag">Grade: Very Good</span>
+          </div>
+        </article>
+
+        <article class="panel reveal d1">
+          <h3><span class="p-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg></span>Certifications</h3>
+          <ul class="certs">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Nile TESOL — American University in Cairo (AUC)</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Adobe Photoshop (Essential &amp; Advanced)</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Adobe Illustrator</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Adobe InDesign</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>ICDL International Exam</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Microsoft Certified Professional</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Marketing Skills</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Marketing Advertisement Design</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Human Resources (HR)</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Google Skills</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Canva Course</li>
+          </ul>
+        </article>
+
+        <article class="panel reveal d2" id="languages">
+          <h3><span class="p-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2v3"/><path d="m22 22-5-10-5 10M14.5 18h5"/></svg></span>Languages</h3>
+          <div class="lang">
+            <div class="lang-head"><strong>Arabic</strong><span>Native</span></div>
+            <div class="bar yellow" role="img" aria-label="Arabic: native proficiency"><i style="--w:100%"></i></div>
+          </div>
+          <div class="lang">
+            <div class="lang-head"><strong>English</strong><span>Professional working · B1</span></div>
+            <div class="bar" role="img" aria-label="English: professional working proficiency, level B1"><i style="--w:50%"></i></div>
+          </div>
+          <p class="lang-note">Based in Gharbia, Egypt — open to remote work and relocation to Saudi Arabia / GCC.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="contact-box reveal">
+        <h2>Let&rsquo;s work together</h2>
+        <p>Looking for someone who answers customers fast, keeps orders and reports accurate, and makes your brand look great on social media? I&rsquo;d love to hear from you.</p>
+        <div class="contact-cards">
+          <a class="contact-card" href="mailto:abeerkholio38@gmail.com">
+            <small>Email</small><strong>abeerkholio38@gmail.com</strong>
+          </a>
+          <a class="contact-card" href="tel:+201061887184">
+            <small>Phone</small><strong>+20 106 188 7184</strong>
+          </a>
+          <a class="contact-card" href="https://www.linkedin.com/in/abeer-khaled" target="_blank" rel="noopener">
+            <small>LinkedIn</small><strong>linkedin.com/in/abeer-khaled</strong>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© Abeer Khaled Abdelhay · Gharbia, Egypt</span>
+    <span>
+      <a href="#about">About</a> &nbsp;·&nbsp;
+      <a href="#experience">Experience</a> &nbsp;·&nbsp;
+      <a href="#skills">Skills</a> &nbsp;·&nbsp;
+      <a href="#contact">Contact</a>
+    </span>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="Back to top">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function () {
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Scroll reveal + language bars */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduced) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* Cursor-following hero glow */
+  var hero = document.getElementById("hero");
+  var glow = document.getElementById("glow");
+  if (hero && glow && !reduced && window.matchMedia("(pointer: fine)").matches) {
+    var gx = 0, gy = 0, tx = null, ty = null, raf = null;
+    function animateGlow() {
+      gx += (tx - gx) * 0.08;
+      gy += (ty - gy) * 0.08;
+      glow.style.transform = "translate(" + gx + "px," + gy + "px)";
+      if (Math.abs(tx - gx) > 0.5 || Math.abs(ty - gy) > 0.5) {
+        raf = requestAnimationFrame(animateGlow);
+      } else { raf = null; }
+    }
+    hero.addEventListener("pointermove", function (e) {
+      var rect = hero.getBoundingClientRect();
+      tx = e.clientX - rect.left;
+      ty = e.clientY - rect.top;
+      if (raf === null) {
+        if (gx === 0 && gy === 0) { gx = tx; gy = ty; }
+        raf = requestAnimationFrame(animateGlow);
+      }
+    });
+  }
+
+  /* 3D tilt profile card */
+  var card = document.getElementById("profileCard");
+  if (card && !reduced && window.matchMedia("(pointer: fine)").matches) {
+    card.addEventListener("pointermove", function (e) {
+      var rect = card.getBoundingClientRect();
+      var px = (e.clientX - rect.left) / rect.width;
+      var py = (e.clientY - rect.top) / rect.height;
+      card.style.transition = "transform .12s ease-out";
+      card.style.transform =
+        "rotateY(" + ((px - 0.5) * 14).toFixed(2) + "deg)" +
+        " rotateX(" + ((0.5 - py) * 12).toFixed(2) + "deg)";
+      card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+      card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+    });
+    card.addEventListener("pointerleave", function () {
+      card.style.transition = "transform .5s ease";
+      card.style.transform = "rotateY(0deg) rotateX(0deg)";
+    });
+  }
+
+  /* Back to top */
+  var toTop = document.getElementById("toTop");
+  function onScroll() {
+    if (window.scrollY > 600) { toTop.classList.add("show"); }
+    else { toTop.classList.remove("show"); }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  toTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  });
+})();
+</script>
+</body>
+</html>
