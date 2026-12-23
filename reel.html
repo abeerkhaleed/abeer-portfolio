@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Abeer Khaled Abdelhay — Portfolio</title>
+<meta name="description" content="Customer Service & Social Media Specialist, E-commerce Operations, Graphic Designer based in Gharbia, Egypt.">
+<style>
+  :root{
+    --blue:#0b3dff; --deep:#041a4d; --ink:#071133; --yellow:#ffd400;
+    --paper:#f6f8ff; --white:#fff; --muted:#4a5578; --line:rgba(7,17,51,.14);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{margin:0;font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;color:var(--ink);background:var(--deep);-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  ::selection{background:var(--yellow);color:var(--ink)}
+  main{overflow-x:clip}
+  a{color:inherit}
+  button,a{min-height:36px}
+  .progress{position:fixed;inset:0 auto auto 0;height:5px;width:0;background:var(--yellow);z-index:60}
+  /* nav */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(18px,4vw,48px);mix-blend-mode:difference;color:#fff}
+  .brand{font-weight:900;letter-spacing:-.02em;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:10px}
+  .brand i{width:12px;height:12px;border-radius:50%;background:var(--yellow);display:inline-block;flex:none}
+  .nav nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .nav nav a{text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:10px 12px;border-radius:999px}
+  .nav nav a:hover{background:#fff;color:#000}
+  /* hero */
+  .hero{position:relative;min-height:100svh;background:radial-gradient(900px 600px at 85% -10%,#1b56ff 0,transparent 60%),radial-gradient(700px 500px at -10% 90%,#0b3dff55 0,transparent 55%),var(--deep);color:#fff;padding:110px clamp(18px,4vw,48px) 0;display:flex;flex-direction:column;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-140px;top:18%;width:420px;height:420px;border:2px solid rgba(255,212,0,.35);border-radius:50%;pointer-events:none}
+  .hero::before{content:"";position:absolute;right:40px;top:32%;width:180px;height:180px;border:2px dashed rgba(255,255,255,.25);border-radius:50%;animation:spin 26s linear infinite;pointer-events:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .avail{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 16px;width:fit-content}
+  .avail i{width:9px;height:9px;border-radius:50%;background:var(--yellow);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,212,0,.6)}50%{box-shadow:0 0 0 8px rgba(255,212,0,0)}}
+  h1{margin:26px 0 0;font-size:clamp(64px,15.5vw,215px);line-height:.86;letter-spacing:-.045em;font-weight:900;text-transform:uppercase;position:relative;z-index:2}
+  h1 .row{display:block;overflow:hidden}
+  h1 .row span{display:inline-block;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+  h1 .row:nth-child(2) span{animation-delay:.14s;color:transparent;-webkit-text-stroke:3px var(--yellow)}
+  @keyframes rise{from{transform:translateY(110%)}to{transform:translateY(0)}}
+  .hero-sub{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:end;margin-top:34px;position:relative;z-index:2}
+  .roles{font-size:clamp(19px,2.6vw,30px);font-weight:800;line-height:1.25;letter-spacing:-.01em;margin:0}
+  .roles em{font-style:normal;color:var(--yellow)}
+  .hero p.lead{color:#c9d6ff;font-size:16.5px;line-height:1.65;margin:0;max-width:46ch}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;position:relative;z-index:2}
+  .btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:15px;padding:15px 26px;border-radius:999px;border:2px solid var(--yellow);transition:transform .25s,background .25s,color .25s}
+  .btn.solid{background:var(--yellow);color:var(--ink)}
+  .btn.ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+  .btn:hover{transform:translateY(-3px)}
+  .btn.ghost:hover{border-color:var(--yellow);color:var(--yellow)}
+  .hero-foot{margin-top:auto;padding:44px 0 26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#9db4f5;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;position:relative;z-index:2}
+  .scroll-hint{display:flex;align-items:center;gap:10px}
+  .scroll-hint::after{content:"↓";color:var(--yellow);font-size:18px;animation:bob 1.6s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+  /* marquee */
+  .marquee{background:var(--yellow);color:var(--ink);overflow:hidden;padding:16px 0;transform:rotate(-1.2deg) scale(1.03);margin:-14px 0 0;position:relative;z-index:3;border-block:3px solid var(--ink)}
+  .marquee-track{display:flex;width:max-content;animation:scroll 22s linear infinite;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;font-size:clamp(20px,3.4vw,36px);white-space:nowrap}
+  .marquee-track span{padding:0 18px}
+  .marquee-track b{color:var(--blue)}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  /* sections */
+  section{padding:clamp(70px,10vw,130px) clamp(18px,4vw,48px)}
+  .wrap{max-width:1240px;margin:0 auto}
+  .kicker{font-size:13px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:12px;margin:0 0 22px}
+  .kicker::before{content:"";width:38px;height:3px;background:var(--yellow);display:inline-block}
+  h2{font-size:clamp(40px,7vw,88px);line-height:.98;letter-spacing:-.035em;font-weight:900;text-transform:uppercase;margin:0 0 28px}
+  h2 .hl{background:linear-gradient(transparent 58%,var(--yellow) 58%);padding:0 6px}
+  h2 .out{color:transparent;-webkit-text-stroke:2.5px currentColor}
+  .reveal{transform:translateY(34px);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{transform:none}
+  .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+  /* about */
+  .about{background:var(--paper)}
+  .big-statement{font-size:clamp(24px,3.6vw,42px);font-weight:800;line-height:1.35;letter-spacing:-.015em;max-width:24em;margin:0}
+  .big-statement em{font-style:normal;color:var(--blue)}
+  .big-statement mark{background:var(--yellow);padding:0 6px;border-radius:4px}
+  .about-grid{display:grid;grid-template-columns:1.4fr .6fr;gap:44px;margin-top:48px;align-items:start}
+  .about-grid p{color:var(--muted);font-size:17px;line-height:1.75;margin:0 0 18px;max-width:62ch}
+  .fact-card{background:var(--deep);color:#fff;border-radius:24px;padding:28px}
+  .fact-card h3{margin:0 0 18px;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--yellow)}
+  .fact-card dl{margin:0;display:grid;gap:16px}
+  .fact-card dt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9db4f5;font-weight:800}
+  .fact-card dd{margin:3px 0 0;font-weight:700;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+  .fact-card a{color:#fff;text-decoration-color:var(--yellow);text-underline-offset:4px;display:inline-block;padding:7px 0}
+  /* services */
+  .services{background:var(--white)}
+  .svc{border-top:2px solid var(--ink);padding:30px 6px;display:grid;grid-template-columns:90px 1fr 1.1fr auto;gap:24px;align-items:center;transition:background .3s,padding .3s;cursor:default}
+  .svc:last-child{border-bottom:2px solid var(--ink)}
+  .svc:hover{background:var(--yellow);padding-left:22px}
+  .svc .num{font-size:clamp(28px,4vw,48px);font-weight:900;color:transparent;-webkit-text-stroke:2px var(--blue)}
+  .svc h3{margin:0;font-size:clamp(24px,3.4vw,40px);font-weight:900;letter-spacing:-.02em;line-height:1.05;text-transform:uppercase}
+  .svc p{margin:0;color:var(--muted);line-height:1.65;font-size:16px}
+  .svc:hover p{color:var(--ink)}
+  .svc .arrow{font-size:34px;font-weight:900;color:var(--blue);transition:transform .3s}
+  .svc:hover .arrow{transform:translate(6px,-6px) rotate(0deg)}
+  .highlights{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+  .hl-card{border:2px solid var(--ink);border-radius:24px;padding:28px;background:var(--paper);transition:transform .3s,box-shadow .3s}
+  .hl-card:hover{transform:translateY(-6px);box-shadow:8px 8px 0 var(--blue)}
+  .hl-card .tag{display:inline-block;background:var(--blue);color:#fff;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:16px}
+  .hl-card:nth-child(2) .tag{background:var(--yellow);color:var(--ink)}
+  .hl-card p{margin:0;font-size:18px;font-weight:700;line-height:1.5}
+  /* experience */
+  .experience{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+  .experience .kicker{color:var(--yellow)}
+  .experience h2 .out{-webkit-text-stroke-color:var(--yellow)}
+  .job{display:grid;grid-template-columns:80px 1fr;gap:22px;padding:34px 0;border-top:1px solid rgba(255,255,255,.22)}
+  .job:last-child{border-bottom:1px solid rgba(255,255,255,.22)}
+  .job .idx{font-weight:900;font-size:20px;color:var(--yellow)}
+  .job h3{margin:0;font-size:clamp(22px,3.2vw,36px);font-weight:900;letter-spacing:-.02em;line-height:1.12}
+  .job .org{color:#9db4f5;font-weight:800;margin:8px 0 14px;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+  .job ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:9px}
+  .job li{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 15px;font-size:14.5px;color:#e6ecff;line-height:1.35}
+  .job li:hover{border-color:var(--yellow);color:var(--yellow)}
+  /* skills */
+  .skills{background:var(--yellow)}
+  .skills .kicker{color:var(--ink)}
+  .skills .kicker::before{background:var(--blue)}
+  .skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .skill{background:var(--white);border:2px solid var(--ink);border-radius:24px;padding:26px;transition:transform .3s,box-shadow .3s}
+  .skill:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--ink)}
+  .skill h3{margin:0 0 16px;font-size:19px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;display:flex;gap:10px;align-items:center}
+  .skill h3::before{content:"";width:14px;height:14px;background:var(--blue);border-radius:4px;flex:none}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tags span{background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600}
+  /* education / certs */
+  .edu{background:var(--paper)}
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+  .edu-item{border-top:3px solid var(--ink);padding:24px 0}
+  .edu-item h3{margin:0 0 8px;font-size:clamp(20px,2.6vw,28px);font-weight:900;line-height:1.2;letter-spacing:-.015em}
+  .edu-item p{margin:0;color:var(--muted);line-height:1.6;font-size:16px}
+  .badge{display:inline-block;background:var(--yellow);border:1.5px solid var(--ink);font-weight:900;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-top:12px}
+  .cert-list{list-style:none;margin:0;padding:0}
+  .cert-list li{display:flex;gap:14px;align-items:baseline;padding:15px 0;border-bottom:1.5px solid var(--line);font-size:17px;font-weight:700;line-height:1.45}
+  .cert-list li::before{content:"✦";color:var(--blue);font-size:15px;flex:none}
+  .lang{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+  .lang div{flex:1;min-width:200px;background:var(--blue);color:#fff;border-radius:20px;padding:22px}
+  .lang div:last-child{background:var(--deep)}
+  .lang b{display:block;font-size:26px;font-weight:900;margin-bottom:5px}
+  .lang span{color:#c9d6ff;font-size:15px;line-height:1.5;display:block}
+  /* contact */
+  .contact{background:radial-gradient(800px 520px at 110% 0,#1b56ff 0,transparent 55%),var(--deep);color:#fff;text-align:left;overflow:hidden}
+  .contact .kicker{color:var(--yellow)}
+  .contact h2{font-size:clamp(52px,11vw,150px);margin-bottom:18px}
+  .contact h2 .out{-webkit-text-stroke-color:var(--yellow)}
+  .contact p{color:#c9d6ff;font-size:18px;line-height:1.7;max-width:58ch;margin:0 0 36px}
+  .contact-links{display:grid;gap:0;border-top:1px solid rgba(255,255,255,.25)}
+  .contact-links a{display:flex;justify-content:space-between;align-items:center;gap:18px;text-decoration:none;padding:24px 4px;border-bottom:1px solid rgba(255,255,255,.25);font-size:clamp(18px,3.4vw,34px);font-weight:900;letter-spacing:-.02em;overflow-wrap:anywhere;transition:color .25s,padding .25s}
+  .contact-links a:hover{color:var(--yellow);padding-left:16px}
+  .contact-links small{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#9db4f5;font-weight:900;flex:none}
+  footer{background:var(--deep);color:#9db4f5;padding:26px clamp(18px,4vw,48px) 40px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13.5px;border-top:1px solid rgba(255,255,255,.15)}
+  footer b{color:#fff}
+  @media(max-width:900px){
+    .hero-sub,.about-grid,.edu-grid{grid-template-columns:1fr}
+    .svc{grid-template-columns:56px 1fr;grid-template-rows:auto auto}
+    .svc p{grid-column:2}
+    .svc .arrow{display:none}
+    .highlights,.skill-grid{grid-template-columns:1fr}
+    .nav nav a{padding:9px 8px;font-size:12px}
+    .nav nav a:nth-child(2){display:none}
+  }
+  @media(max-width:620px){
+    .nav{padding:10px 14px;gap:8px}
+    .brand{font-size:17px;white-space:nowrap}
+    .nav nav{gap:0;flex-wrap:nowrap}
+    .nav nav a{font-size:11px;padding:10px 7px;letter-spacing:.05em}
+  }
+  @media(max-width:520px){
+    h1{font-size:19vw}
+    h1 .row:nth-child(2) span{-webkit-text-stroke-width:2px}
+    .job{grid-template-columns:44px 1fr;gap:12px}
+    .contact-links a{flex-direction:column;align-items:flex-start;gap:4px}
+    .hero{padding-top:96px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="nav">
+  <a class="brand" href="#top"><i></i>Abeer&nbsp;Khaled</a>
+  <nav>
+    <a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <span class="avail"><i></i>Open to remote work &amp; relocation</span>
+    <h1><span class="row"><span>Abeer</span></span><span class="row"><span>Khaled</span></span></h1>
+    <div class="hero-sub">
+      <p class="roles">Customer Service &amp; Social Media Specialist <em>·</em> E-commerce Operations <em>·</em> Graphic Designer</p>
+      <p class="lead">I keep customers answered, orders moving and brands looking sharp — from Facebook &amp; Instagram inboxes to Amazon listings, courier follow-up and design that sells.</p>
+    </div>
+    <div class="cta">
+      <a class="btn solid" href="mailto:abeerkholio38@gmail.com">Email me ↗</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/abeer-khaled" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn ghost" href="#experience">See my experience</a>
+    </div>
+    <div class="hero-foot">
+      <span>Gharbia, Egypt</span>
+      <span class="scroll-hint">Scroll to explore</span>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+  <!-- ABOUT -->
+  <section class="about">
+    <div class="wrap">
+      <p class="kicker reveal">About me</p>
+      <p class="big-statement reveal">Hands-on in <em>e-commerce operations</em>, order management and <mark>graphic design</mark> — known for attention to detail, fast response and accurate reporting.</p>
+      <div class="about-grid">
+        <div class="reveal">
+          <p>I handle customer communication on Facebook and Instagram for a footwear brand — confirming orders, managing returns and exchanges, following up with couriers and reporting inventory. I also list products on Amazon and Saudi e-commerce websites, and create social content with community management and moderation.</p>
+          <p>My everyday toolkit includes Meta Business Suite, Excel, Google Sheets, Photoshop, Illustrator and Canva — the mix that lets me answer the customer, fix the listing and design the post, all in one workflow.</p>
+        </div>
+        <aside class="fact-card reveal d1">
+          <h3>At a glance</h3>
+          <dl>
+            <div><dt>Based in</dt><dd>Gharbia, Egypt</dd></div>
+            <div><dt>Open to</dt><dd>Remote work and relocation to Egypt, Saudi Arabia / Gulf Cooperation Council countries, and USA</dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:abeerkholio38@gmail.com">abeerkholio38@gmail.com</a></dd></div>
+            <div><dt>Phone</dt><dd><a href="tel:+201061887184">+20 106 188 7184</a></dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK / SERVICES -->
+  <section class="services" id="work">
+    <div class="wrap">
+      <p class="kicker reveal">What I do</p>
+      <h2 class="reveal">Work that<br><span class="hl">moves</span> <span class="out">brands</span></h2>
+      <div>
+        <article class="svc reveal"><span class="num">01</span><h3>Customer care</h3><p>Inbox and comments, live chat, order confirmation, returns &amp; exchanges, complaint handling and delivery-refusal recovery — answered fast, followed through to the end.</p><span class="arrow">↗</span></article>
+        <article class="svc reveal"><span class="num">02</span><h3>E-commerce ops</h3><p>Product listing on Amazon and Saudi e-commerce sites, categories and catalog, fulfilment, shipping and courier follow-up, inventory and daily collection reporting.</p><span class="arrow">↗</span></article>
+        <article class="svc reveal"><span class="num">03</span><h3>Social media</h3><p>Content calendars, posts and stories, captions, scheduling, community management and moderation across several brand pages in Meta Business Suite.</p><span class="arrow">↗</span></article>
+        <article class="svc reveal"><span class="num">04</span><h3>Design &amp; documents</h3><p>Menus, logos, branding and visual identities in Photoshop, Illustrator, InDesign and Canva — plus PDF-to-Word conversion formatted exactly to client specification.</p><span class="arrow">↗</span></article>
+      </div>
+      <div class="highlights">
+        <div class="hl-card reveal"><span class="tag">Highlight</span><p>Selected after interview for a Dubai-based capsule brand (Marketing &amp; Client Relations, remote).</p></div>
+        <div class="hl-card reveal d1"><span class="tag">Highlight</span><p>Manages social media for several brands — content, moderation and customer messages.</p></div>
+        <div class="hl-card reveal d2"><span class="tag">Highlight</span><p>Document conversion checked line by line against the client specification.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="experience" id="experience">
+    <div class="wrap">
+      <p class="kicker reveal">Experience</p>
+      <h2 class="reveal">Nine roles.<br><span class="out">One standard.</span></h2>
+      <div id="jobs"></div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills" id="skills">
+    <div class="wrap">
+      <p class="kicker reveal">Skills</p>
+      <h2 class="reveal">The full<br>toolkit</h2>
+      <div class="skill-grid" id="skillGrid"></div>
+    </div>
+  </section>
+
+  <!-- EDUCATION & CERTS -->
+  <section class="edu">
+    <div class="wrap">
+      <p class="kicker reveal">Education &amp; certifications</p>
+      <h2 class="reveal">Always<br><span class="hl">learning</span></h2>
+      <div class="edu-grid">
+        <div>
+          <div class="edu-item reveal">
+            <h3>Diploma in Educational Technology</h3>
+            <p>Faculty of Specific Education, Tanta University</p>
+            <span class="badge">In progress</span>
+          </div>
+          <div class="edu-item reveal">
+            <h3>Bachelor's in Specific Education — Educational Technology</h3>
+            <p>Mansoura University</p>
+            <span class="badge">Very Good</span>
+          </div>
+          <div class="lang reveal" style="margin-top:28px">
+            <div><b>Arabic</b><span>Native</span></div>
+            <div><b>English</b><span>Professional working proficiency · B1</span></div>
+          </div>
+        </div>
+        <div class="reveal d1">
+          <ul class="cert-list">
+            <li>Nile TESOL — AUC</li>
+            <li>Adobe Photoshop Essential &amp; Advanced</li>
+            <li>Adobe Illustrator</li>
+            <li>Adobe InDesign</li>
+            <li>ICDL</li>
+            <li>Microsoft Certified Professional</li>
+            <li>Marketing Skills &amp; Marketing Advertisement Design</li>
+            <li>HR</li>
+            <li>Google Skills</li>
+            <li>Canva Course</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="kicker reveal">Contact</p>
+      <h2 class="reveal">Let's<br><span class="out">work</span> together</h2>
+      <p class="reveal">Open to remote work and relocation to Egypt, Saudi Arabia / Gulf Cooperation Council countries, and USA. The fastest way to reach me is email — I reply quickly.</p>
+      <div class="contact-links reveal">
+        <a href="mailto:abeerkholio38@gmail.com"><small>Email</small>abeerkholio38@gmail.com</a>
+        <a href="tel:+201061887184"><small>Phone</small>+20 106 188 7184</a>
+        <a href="https://www.linkedin.com/in/abeer-khaled" target="_blank" rel="noopener"><small>LinkedIn</small>linkedin.com/in/abeer-khaled</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <span><b>Abeer Khaled Abdelhay</b> — Gharbia, Egypt</span>
+  <span>Customer Service · Social Media · E-commerce · Design</span>
+</footer>
+
+<script>
+var jobs=[
+ ["Customer Service & E-commerce Operations Specialist","Rocket Footwear · Egypt",["Inbox & comments","Order confirmation","Returns & exchanges","Bosta courier follow-up","Delivery-refusal recovery","Daily collection & inventory reports","Weekly reports","Amazon listings","Size-and-fit guide"]],
+ ["E-commerce & Digital Marketing Specialist","Saudi e-commerce websites · Remote",["Product listings","Categories & catalog","Marketing support","Data entry"]],
+ ["Customer Support & Social Media Moderator","Develop marketing agency · Cairo",["Customer messages","Moderation","Stories & captions","Several brand pages"]],
+ ["Marketing","RIDEY car company",["Marketing"]],
+ ["Marketing & Client Relations","Dubai-based capsule brand · Remote",["Selected after interview","Offer not taken up"]],
+ ["Social Media Manager","Brand pages",["Content calendar","Posts & stories","Visuals","Messages & comments"]],
+ ["Graphic Designer","Freelance",["Menus","Logos","Branding","Visual identities"]],
+ ["Document Formatting Specialist","Freelance",["PDF to editable Word","Arabic / Farsi formatting to style guides","Macros","Checked against client specification"]],
+ ["ICT Teacher","Capital International School & Al-Orman School · Tanta",["ICT teaching"]]
+];
+document.getElementById('jobs').innerHTML=jobs.map(function(j,i){
+  return '<article class="job reveal"><span class="idx">'+String(i+1).padStart(2,'0')+'</span><div><h3>'+j[0]+'</h3><p class="org">'+j[1]+'</p><ul>'+j[2].map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></div></article>';
+}).join('');
+
+var skills=[
+ ["Customer Service",["Customer service","Live chat","Inbox management","Complaint handling","Customer retention"]],
+ ["Social Media",["Community management","Moderation","Content calendars","Scheduling","Captions","Meta Business Suite"]],
+ ["E-commerce",["Order management","Fulfilment","Shipping","Courier follow-up","Inventory","Product listings","Catalog","Data entry"]],
+ ["Reporting",["Excel","Google Sheets","Daily & weekly reporting"]],
+ ["Design",["Photoshop","Illustrator","InDesign","Canva","CapCut","Brand identity","Logo design","Menu design"]],
+ ["Office & AI",["Word","PowerPoint","Access","Google Workspace","Zoom","Macros","ChatGPT & AI tools"]]
+];
+document.getElementById('skillGrid').innerHTML=skills.map(function(s,i){
+  return '<div class="skill reveal d'+(i%3)+'"><h3>'+s[0]+'</h3><div class="tags">'+s[1].map(function(t){return '<span>'+t+'</span>'}).join('')+'</div></div>';
+}).join('');
+
+var words=["Customer Service","Social Media","E-commerce Operations","Graphic Design","Order Management","Community Management","Brand Identity","Fast Response"];
+var seq=words.map(function(w){return '<span>'+w+'</span><b>✦</b>'}).join('');
+document.getElementById('marquee').innerHTML=seq+seq;
+
+/* scroll reveal */
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+/* progress bar */
+var bar=document.getElementById('progress');
+function onScroll(){
+  var h=document.documentElement;
+  var max=h.scrollHeight-h.clientHeight;
+  bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+}
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+</script>
+</body>
+</html>
