@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abeer Khaled · In Motion</title>
+<meta name="description" content="Abeer Khaled Abdelhay: customer service and social media specialist, e-commerce operations and graphic designer. A scroll-driven motion portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--red:#ff2d2d;--sky:#7fd3ff;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#111111,#f5f5f5);--mut:light-dark(#5c5c5c,#b0b0b0);--card:light-dark(#f4f4f4,#1d1d1d);--line:light-dark(#11111122,#ffffff22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.95;margin:0;text-transform:uppercase}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:12px 26px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:800;text-decoration:none;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-3px) rotate(-2deg);background:var(--red);color:#fff}
+
+/* scroll engine helpers */
+[data-r]{--t:0}
+.up{opacity:var(--t);transform:translateY(calc((1 - var(--t)) * 70px))}
+.fromL{transform:translateX(calc((var(--t) - 1) * 120vw))}
+.fromR{transform:translateX(calc((1 - var(--t)) * 120vw))}
+.pop{transform:scale(var(--t));opacity:calc(var(--t) * 3)}
+.slam{transform:scale(calc(3 - var(--t) * 2)) rotate(-12deg);opacity:var(--t)}
+
+/* loader */
+#load{position:fixed;inset:0;z-index:100;background:var(--red);color:#fff;display:grid;place-items:center;transition:transform .9s cubic-bezier(.8,0,.2,1)}
+#load.out{transform:translateY(-100%)}
+#load b{font:400 clamp(90px,22vw,260px) Anton,sans-serif;line-height:1}
+#load small{position:absolute;bottom:30px;left:30px;font-weight:800;letter-spacing:.02em}
+
+/* nav + progress */
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,40px);mix-blend-mode:difference;color:#fff;pointer-events:none}
+nav a{pointer-events:auto;text-decoration:none;font-weight:800}
+.logo{font:400 26px Anton,sans-serif}
+#dots{position:fixed;right:clamp(10px,2vw,24px);top:50%;translate:0 -50%;z-index:50;display:flex;flex-direction:column;gap:12px;mix-blend-mode:difference}
+#dots a{width:12px;height:12px;border-radius:50%;border:2px solid #fff;display:block;transition:background .3s,scale .3s}
+#dots a.on{background:#fff;scale:1.3}
+@media(max-width:600px){#dots{display:none}}
+
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:center;gap:20px;padding:90px clamp(16px,4vw,40px) 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(78px,15.5vw,230px)}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 i{display:inline-block;font-style:normal;transform:translateY(105%);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .r i{color:var(--red)}
+@keyframes rise{to{transform:none}}
+.roll{display:flex;align-items:center;gap:14px;font:800 clamp(20px,2.6vw,30px) Manrope,sans-serif;margin-top:18px;height:1.4em;overflow:hidden}
+.roll ul{list-style:none;margin:0;padding:0;animation:roll 8s cubic-bezier(.7,0,.3,1) infinite}
+.roll li{height:1.4em;color:var(--red)}
+@keyframes roll{0%,20%{transform:translateY(0)}25%,45%{transform:translateY(-1.4em)}50%,70%{transform:translateY(-2.8em)}75%,95%{transform:translateY(-4.2em)}100%{transform:translateY(-5.6em)}}
+.hero p.meta{color:var(--mut);max-width:44ch;margin:22px 0 0}
+.gwrap{position:relative;justify-self:center;width:min(380px,100%)}
+.gwrap .girl{width:100%;display:block;position:relative;z-index:2}
+.orb{position:absolute;inset:-6%;animation:spin 18s linear infinite;z-index:1}
+.orb span{position:absolute;width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:var(--ink);animation:spin 18s linear infinite reverse}
+.orb span svg{width:32px}
+@keyframes spin{to{rotate:360deg}}
+.hint{position:absolute;bottom:22px;left:50%;translate:-50% 0;font-weight:800;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.hint i{width:2px;height:40px;background:var(--ink);transform-origin:top;animation:drip 1.6s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.gwrap{width:min(250px,70%)}.orb span{width:46px;height:46px;border-radius:14px}.orb span svg{width:24px}}
+
+/* scenes */
+.scene{position:relative;height:320vh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(20px,4vw,60px);padding:80px clamp(16px,4vw,40px) 40px}
+.scene h2{font-size:clamp(64px,11vw,170px)}
+.scene h2 em{font-style:normal;color:var(--red)}
+.scene .txt p{color:var(--mut);max-width:44ch;margin:18px 0 0}
+.bar{position:absolute;left:0;bottom:0;height:6px;background:var(--red);width:calc(var(--p,0) * 100%)}
+.tag{display:inline-block;font-weight:800;font-size:14px;padding:6px 14px;border-radius:99px;background:var(--ink);color:var(--bg);margin-bottom:16px}
+@media(max-width:800px){.pin{grid-template-columns:1fr;align-content:center;padding-top:70px;gap:16px}.scene h2{font-size:clamp(56px,17vw,90px)}.scene .txt p{font-size:15px;margin-top:8px}}
+
+/* inbox scene */
+.s-red{background:var(--red);color:#fff}
+.s-red .txt p{color:#ffffffd0}
+.s-red .tag{background:#fff;color:var(--red)}
+.chat{background:#fff;color:#111;border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:10px;position:relative;box-shadow:14px 14px 0 #111;max-width:520px;width:100%;justify-self:center}
+.chat .m{max-width:80%;padding:11px 16px;border-radius:20px;font-weight:600;font-size:15.5px}
+.chat .c{background:#f1f1f1;align-self:flex-start;border-bottom-left-radius:4px}
+.chat .a{background:#111;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chat small{color:#777;font-size:12px;text-align:center}
+.stamp{position:absolute;right:-10px;bottom:-24px;border:5px solid var(--red);color:var(--red);background:#fff;padding:6px 18px;border-radius:14px;font:400 clamp(28px,4vw,44px) Anton,sans-serif}
+@media(max-width:800px){.chat{padding:14px;gap:7px}.chat .m{font-size:13.5px;padding:8px 12px}}
+
+/* orders scene */
+.stage{position:relative;height:min(440px,52vh);width:100%}
+.belt{position:absolute;left:0;right:0;bottom:60px;height:14px;border-radius:14px;background:repeating-linear-gradient(90deg,var(--ink) 0 26px,transparent 26px 40px);background-position:calc(var(--p,0) * 900px) 0;opacity:.85}
+.boxmove{position:absolute;bottom:74px;left:calc(2% + var(--t) * 40%);width:clamp(110px,14vw,160px)}
+.boxfade{opacity:calc(1 - var(--t));transform:translateY(calc(var(--t) * -40px)) scale(calc(1 - var(--t) * .4))}
+.boxfade svg{width:100%;display:block;overflow:visible}
+.lid{transform-box:fill-box;transform-origin:0% 100%;transform:rotate(calc((1 - var(--t)) * -110deg))}
+.tape{opacity:var(--t)}
+.vanin{position:absolute;bottom:56px;left:38%;width:clamp(200px,26vw,300px);transform:translateX(calc((1 - var(--t)) * 120vw))}
+.vanout{transform:translateX(calc(var(--t) * 120vw))}
+.vanout svg{width:100%;display:block}
+.steps{display:flex;flex-wrap:wrap;gap:8px;position:absolute;top:0;left:0;right:0}
+.steps span{position:relative;padding:8px 16px;border-radius:99px;border:2px solid var(--ink);font-weight:800;font-size:14px;overflow:hidden;isolation:isolate}
+.steps span::before{content:"";position:absolute;inset:0;background:var(--red);z-index:-1;transform:scaleX(var(--t));transform-origin:left}
+.steps span[style*="--t: 1"],.steps span.full{color:#fff}
+
+/* design scene */
+.s-sky{background:var(--sky);color:#111}
+.s-sky .txt p{color:#111c}
+.board{position:relative;aspect-ratio:1;width:min(440px,100%);justify-self:center}
+.post{position:absolute;inset:0;transform:scale(calc(1 - var(--t) * .38)) translateY(calc(var(--t) * -4%));transform-origin:50% 40%}
+.phone{position:absolute;inset:-6% 20%;border:12px solid #111;border-radius:40px;opacity:var(--t);transform:scale(calc(1.3 - var(--t) * .3))}
+.pc{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:#fff;transform:scale(var(--t))}
+.p1{position:absolute;width:56%;aspect-ratio:1;border-radius:50%;background:var(--red);left:-8%;top:-10%;transform:translate(calc((1 - var(--t)) * -120%),calc((1 - var(--t)) * -120%))}
+.p2{position:absolute;width:0;height:0;border-left:90px solid transparent;border-right:90px solid transparent;border-bottom:150px solid #111;right:6%;bottom:10%;transform:translate(calc((1 - var(--t)) * 160%),calc((1 - var(--t)) * 160%)) rotate(calc((1 - var(--t)) * 200deg))}
+.p3{position:absolute;left:8%;top:44%;font:400 clamp(44px,8vw,76px)/.9 Anton,sans-serif;color:#111}
+.p3 i{display:inline-block;font-style:normal;opacity:var(--t);transform:translateY(calc((1 - var(--t)) * -120px))}
+.p4{position:absolute;left:8%;bottom:9%;background:var(--sky);color:#111;font-weight:800;padding:10px 20px;border-radius:99px;transform:scale(var(--t))}
+.tool{position:absolute;background:#111;color:#fff;font-weight:800;font-size:14px;padding:8px 14px;border-radius:12px;z-index:3}
+@media(max-width:800px){.board{width:min(300px,80vw)}.p2{border-left-width:56px;border-right-width:56px;border-bottom-width:96px}}
+
+/* reports scene */
+.sheet{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;background:var(--line);padding:4px;border-radius:16px;position:relative;width:100%;max-width:560px;justify-self:center}
+.cell{height:clamp(28px,5vh,44px);background:var(--bg);border-radius:4px;position:relative;overflow:hidden}
+.cell::after{content:"";position:absolute;left:12%;top:40%;height:20%;border-radius:4px;background:var(--ink);opacity:.25;width:calc(var(--t) * var(--w,60%))}
+.cell.h::after{background:var(--red);opacity:1}
+.chart{position:absolute;inset:auto 6% 8% 6%;height:72%;display:flex;align-items:flex-end;gap:4%;pointer-events:none}
+.chart i{flex:1;background:var(--red);border-radius:8px 8px 0 0;height:calc(var(--t) * var(--h));box-shadow:0 0 0 4px var(--bg)}
+
+/* horizontal */
+.hs{position:relative;background:#111;color:#fff}
+.hs .pin{display:block;padding:0}
+.hs-head{position:absolute;top:80px;left:clamp(16px,4vw,40px);right:clamp(16px,4vw,40px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.hs-head h2{font-size:clamp(48px,8vw,110px)}
+.hs-head p{color:#fffa;margin:0;max-width:34ch}
+.track{position:absolute;left:0;bottom:clamp(30px,6vh,60px);display:flex;gap:24px;padding:0 clamp(16px,4vw,40px);transform:translateX(calc(var(--p,0) * var(--dist,0px) * -1));will-change:transform}
+.job{flex:none;width:min(420px,80vw);height:min(430px,52vh);border-radius:28px;padding:28px;display:flex;flex-direction:column;background:#fff;color:#111;position:relative;overflow:hidden}
+.job:nth-child(3n+2){background:var(--red);color:#fff}
+.job:nth-child(3n+3){background:var(--sky)}
+.job b{font:400 clamp(30px,3.4vw,40px)/1 Anton,sans-serif;text-transform:uppercase}
+.job .w{font-weight:800;margin:10px 0 12px;opacity:.75}
+.job ul{margin:0;padding-left:18px;font-size:15px;overflow:auto}
+.job .now{position:absolute;top:20px;right:20px;background:#111;color:#fff;font-weight:800;font-size:13px;padding:5px 12px;border-radius:99px}
+@media(max-width:800px){.hs-head{top:66px}.job{padding:20px}.job ul{font-size:13.5px}}
+
+/* kinetic skills */
+.kin{padding:clamp(60px,10vw,120px) 0;overflow:hidden}
+.krow{white-space:nowrap;font:400 clamp(54px,10vw,140px)/1.05 Anton,sans-serif;text-transform:uppercase;will-change:transform}
+.krow span{margin-right:.4em}
+.krow:nth-child(2){color:var(--red)}
+.krow:nth-child(3){-webkit-text-stroke:2px var(--ink);color:transparent}
+.kin p{max-width:1240px;margin:30px auto 0;padding:0 clamp(16px,4vw,40px);color:var(--mut)}
+.learn{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px) clamp(60px,9vw,110px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.learn div{background:var(--card);border-radius:22px;padding:22px}
+.learn h3{font-size:30px;margin-bottom:10px}
+.learn ul{margin:0;padding-left:18px;color:var(--mut);font-size:15px}
+
+/* contact */
+.s-end{background:var(--red);color:#fff}
+.s-end .pin{grid-template-columns:1fr;justify-items:center;text-align:center;align-content:center}
+.talk{font:400 clamp(80px,19vw,280px)/.85 Anton,sans-serif;display:flex;flex-wrap:wrap;justify-content:center}
+.talk i{display:inline-block;font-style:normal;transform:translateY(calc((1 - var(--t)) * 100vh)) rotate(calc((1 - var(--t)) * 30deg))}
+.links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.links a{background:#fff;color:#111}
+.links a:hover{background:#111;color:#fff}
+.endg{width:min(170px,30vw)}
+footer{padding:22px clamp(16px,4vw,40px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14px;color:var(--mut)}
+
+/* girl */
+.blink{animation:blink 4.5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.wave{transform-box:view-box;transform-origin:178px 226px;animation:wave 2.4s ease-in-out infinite}
+@keyframes wave{0%,50%,100%{rotate:0deg}10%,30%{rotate:-14deg}20%,40%{rotate:8deg}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-r]{--t:1!important}.hero h1 i{transform:none}.scene{height:auto}.pin{position:relative;height:auto;min-height:100svh}.boxfade{opacity:1;transform:none}.vanout{transform:none}.hs .track{position:relative;flex-wrap:wrap;transform:none;padding-top:200px;padding-bottom:40px}#load{display:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="load" aria-hidden="true"><b id="cnt">0</b><small>Abeer Khaled · loading the reel</small></div>
+
+<nav><a class="logo" href="#top">AK.</a><a href="#talk">Let's talk ↘</a></nav>
+<div id="dots" aria-label="Sections"></div>
+
+<header class="hero" id="top">
+  <div>
+    <h1><span><i>Abeer</i></span><span class="r"><i style="animation-delay:.12s">Khaled</i></span></h1>
+    <div class="roll">I do <ul><li>customer service</li><li>social media</li><li>e-commerce ops</li><li>graphic design</li><li>customer service</li></ul></div>
+    <p class="meta">Based in Gharbia, Egypt. Open to remote work and to relocating to Saudi Arabia / GCC. Scroll to watch what I do.</p>
+  </div>
+  <div class="gwrap">
+    <div class="orb" aria-hidden="true">
+      <span style="left:0;top:8%"><svg viewBox="0 0 24 24" fill="#7fd3ff"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></span>
+      <span style="right:0;top:14%"><svg viewBox="0 0 24 24" fill="#ff2d2d"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/></svg></span>
+      <span style="left:4%;bottom:8%"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="8" cy="9" r="5"/><path d="M14 20l5-9 5 9z" transform="translate(-4 0)"/></svg></span>
+      <span style="right:2%;bottom:16%"><svg viewBox="0 0 24 24" fill="#7fd3ff"><rect x="3" y="12" width="4" height="9"/><rect x="10" y="7" width="4" height="14"/><rect x="17" y="3" width="4" height="18"/></svg></span>
+    </div>
+    <div id="g1"></div>
+  </div>
+  <div class="hint"><span>Scroll</span><i></i></div>
+</header>
+
+<!-- scene 1 -->
+<section class="scene s-red" id="answer" data-name="I answer"><div class="pin">
+  <div class="txt">
+    <span class="tag up" data-r="0,.08">Customer service</span>
+    <h2 class="up" data-r="0,.1">I <em style="color:#111">answer.</em></h2>
+    <p class="up" data-r=".05,.15">Facebook and Instagram inbox and comments, order confirmation, returns and exchanges, complaints and failed-delivery follow-up. Quick, kind and clear.</p>
+  </div>
+  <div class="chat">
+    <small class="up" data-r=".05,.12">Example conversation</small>
+    <div class="m c up" data-r=".1,.2">Hi, where is my order? 📦</div>
+    <div class="m a up" data-r=".2,.3">Hi! It's with the courier and arrives tomorrow 🚚</div>
+    <div class="m c up" data-r=".32,.42">Can I exchange it for a size 41?</div>
+    <div class="m a up" data-r=".42,.52">Of course! I've started your exchange ✓</div>
+    <div class="m c up" data-r=".55,.65">Wow, that was fast. Thank you!</div>
+    <div class="m a up" data-r=".65,.75">Anytime ♥</div>
+    <div class="stamp slam" data-r=".8,.9">Resolved</div>
+  </div>
+  <div class="bar"></div>
+</div></section>
+
+<!-- scene 2 -->
+<section class="scene" id="deliver" data-name="I deliver"><div class="pin">
+  <div class="txt">
+    <span class="tag up" data-r="0,.08">E-commerce operations</span>
+    <h2 class="up" data-r="0,.1">I <em>deliver.</em></h2>
+    <p class="up" data-r=".05,.15">Order management, courier coordination with Bosta, recovering refused deliveries, inventory sheets, and product listings for Amazon and Saudi online stores.</p>
+  </div>
+  <div class="stage">
+    <div class="steps"><span data-r=".05,.15">Confirmed</span><span data-r=".3,.45">Packed</span><span data-r=".55,.7">Shipped</span><span data-r=".85,.95">Delivered</span></div>
+    <div class="belt"></div>
+    <div class="boxmove" data-r="0,.3"><div class="boxfade" data-r=".66,.72"><svg viewBox="0 0 160 130" aria-hidden="true">
+      <rect x="10" y="40" width="140" height="88" rx="6" fill="#ff2d2d"/>
+      <rect x="64" y="40" width="32" height="88" fill="#ffffff55" class="tape" data-r=".45,.52"/>
+      <g class="lid" data-r=".3,.45"><rect x="10" y="26" width="140" height="18" rx="4" fill="#c91f1f"/></g>
+      <text x="80" y="102" font-family="Anton" font-size="22" fill="#fff" text-anchor="middle">ORDER</text>
+    </svg></div></div>
+    <div class="vanin" data-r=".5,.65"><div class="vanout" data-r=".76,1"><svg viewBox="0 0 300 150" aria-hidden="true">
+      <rect x="6" y="20" width="190" height="100" rx="12" fill="#111"/>
+      <path d="M196 50h56l40 42v28H196z" fill="#7fd3ff"/><rect x="212" y="62" width="40" height="26" rx="4" fill="#111"/>
+      <text x="100" y="82" font-family="Anton" font-size="30" fill="#fff" text-anchor="middle">ON THE WAY</text>
+      <circle cx="60" cy="124" r="20" fill="#111"/><circle cx="60" cy="124" r="8" fill="#fff"/><circle cx="240" cy="124" r="20" fill="#111"/><circle cx="240" cy="124" r="8" fill="#fff"/>
+    </svg></div></div>
+  </div>
+  <div class="bar"></div>
+</div></section>
+
+<!-- scene 3 -->
+<section class="scene s-sky" id="design" data-name="I design"><div class="pin">
+  <div class="txt">
+    <span class="tag up" data-r="0,.08">Graphic design & social</span>
+    <h2 class="up" data-r="0,.1">I <em style="color:#fff">design.</em></h2>
+    <p class="up" data-r=".05,.15">Social posts and stories, logos, brand identities and restaurant menus in Photoshop, Illustrator, InDesign and Canva. Then I plan, schedule and post them.</p>
+  </div>
+  <div class="board">
+    <div class="phone" data-r=".75,.92"></div>
+    <div class="post" data-r=".75,.92">
+      <div class="pc" data-r=".08,.2">
+        <div class="p1" data-r=".2,.33"></div>
+        <div class="p2" data-r=".3,.43"></div>
+        <div class="p3"><i data-r=".45,.5">N</i><i data-r=".47,.52">E</i><i data-r=".49,.54">W</i><br><i data-r=".52,.57">D</i><i data-r=".54,.59">R</i><i data-r=".56,.61">O</i><i data-r=".58,.63">P</i></div>
+        <div class="p4" data-r=".63,.7">Shop now →</div>
+      </div>
+    </div>
+    <span class="tool pop" data-r=".12,.18" style="left:-6%;top:6%">Photoshop</span>
+    <span class="tool pop" data-r=".3,.36" style="right:-6%;top:30%">Illustrator</span>
+    <span class="tool pop" data-r=".5,.56" style="left:-4%;bottom:22%">Canva</span>
+    <span class="tool pop" data-r=".9,.96" style="right:0;bottom:2%;background:#ff2d2d">Scheduled ✓</span>
+  </div>
+  <div class="bar"></div>
+</div></section>
+
+<!-- scene 4 -->
+<section class="scene" id="report" data-name="I report"><div class="pin">
+  <div class="txt">
+    <span class="tag up" data-r="0,.08">Reporting</span>
+    <h2 class="up" data-r="0,.1">I <em>report.</em></h2>
+    <p class="up" data-r=".05,.15">Daily collection reports, inventory sheets and weekly performance reports in Excel and Google Sheets, built with care for accurate data.</p>
+  </div>
+  <div class="sheet" id="sheet"><div class="chart" id="chart"></div></div>
+  <div class="bar"></div>
+</div></section>
+
+<!-- horizontal -->
+<section class="scene hs" id="route" data-name="Experience"><div class="pin">
+  <div class="hs-head"><h2>Where I've worked</h2><p>Keep scrolling: every role slides past.</p></div>
+  <div class="track" id="track"></div>
+  <div class="bar"></div>
+</div></section>
+
+<!-- kinetic -->
+<section class="kin" id="skills" data-name="Skills" aria-label="Skills">
+  <div class="krow" data-s="1"></div>
+  <div class="krow" data-s="-1"></div>
+  <div class="krow" data-s="1"></div>
+  <p>Customer support · live chat & inbox · complaint handling · order confirmation · returns & exchanges · community management · content moderation · content calendars · caption writing · Meta Business Suite · order fulfillment · courier coordination · inventory · Amazon listing templates · catalog management · Excel · Google Sheets · Photoshop · Illustrator · InDesign · Canva · CapCut · Word macros · PowerPoint · Access · Google Workspace · ChatGPT and AI tools</p>
+</section>
+<div class="learn">
+  <div><h3>Education</h3><ul><li>Bachelor's in Specific Education (Educational Technology), Mansoura University, grade Very Good</li><li>Diploma in Educational Technology, Tanta University (in progress)</li></ul></div>
+  <div><h3>Certificates</h3><ul><li>Nile TESOL, American University in Cairo</li><li>Adobe Photoshop (Essential & Advanced), Illustrator, InDesign</li><li>ICDL International Exam · Microsoft Certified Professional</li><li>Marketing Skills & Ad Design · HR · Google Skills · Canva</li></ul></div>
+  <div><h3>Languages</h3><ul><li>Arabic: native</li><li>English: professional working proficiency (B1)</li></ul></div>
+</div>
+
+<!-- contact -->
+<section class="scene s-end" id="talk" data-name="Contact" style="height:200vh"><div class="pin">
+  <div class="talk" aria-label="Let's talk" id="talkw"></div>
+  <div class="links up" data-r=".55,.7">
+    <a class="btn" href="https://wa.me/201061887184?text=Hi%20Abeer%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener">WhatsApp +20 106 188 7184</a>
+    <a class="btn" href="mailto:abeerkholio38@gmail.com">abeerkholio38@gmail.com</a>
+    <a class="btn" href="https://linkedin.com/in/abeer-khaled" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </div>
+  <div class="endg up" data-r=".65,.8" id="g2"></div>
+</div></section>
+<footer><span>© 2026 Abeer Khaled Abdelhay</span><a href="#top">Replay from the top ↑</a></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=v=>v<0?0:v>1?1:v;
+
+/* girl */
+const H='#111',S='#ffcfa8',TOP='#7fd3ff',RD='#ff2d2d';
+const girl=(wave)=>`<svg class="girl" viewBox="0 0 220 262" aria-hidden="true"><circle cx="110" cy="34" r="24" fill="${H}"/><ellipse cx="110" cy="108" rx="66" ry="70" fill="${H}"/><path d="M46 120 Q40 192 72 202 L148 202 Q180 192 174 120Z" fill="${H}"/><rect x="98" y="150" width="24" height="34" rx="9" fill="#f2b88f"/><path d="M34 262 Q36 192 110 182 Q184 192 186 262Z" fill="${TOP}"/><path d="M92 186 L110 206 L128 186" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="110" cy="112" rx="50" ry="54" fill="${S}"/><path d="M58 108 Q58 56 110 54 Q162 56 162 108 Q148 80 124 74 Q100 96 58 108Z" fill="${H}"/><path d="M80 98 Q90 93 99 98" stroke="${H}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M121 98 Q130 93 140 98" stroke="${H}" stroke-width="3.5" fill="none" stroke-linecap="round"/><g class="blink"><ellipse cx="90" cy="116" rx="8.5" ry="10" fill="#fff"/><ellipse cx="130" cy="116" rx="8.5" ry="10" fill="#fff"/><g class="pp" data-cx="90" data-cy="117"><circle cx="90" cy="117" r="5.4" fill="${H}"/><circle cx="92" cy="114.6" r="1.7" fill="#fff"/></g><g class="pp" data-cx="130" data-cy="117"><circle cx="130" cy="117" r="5.4" fill="${H}"/><circle cx="132" cy="114.6" r="1.7" fill="#fff"/></g></g><ellipse cx="76" cy="134" rx="8" ry="5" fill="#ff8fa3" opacity=".7"/><ellipse cx="144" cy="134" rx="8" ry="5" fill="#ff8fa3" opacity=".7"/><path d="M99 140 Q110 152 121 140" stroke="${H}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M56 112 Q56 42 110 42 Q164 42 164 112" fill="none" stroke="${H}" stroke-width="8" stroke-linecap="round"/><rect x="45" y="100" width="20" height="32" rx="9" fill="${RD}"/><rect x="155" y="100" width="20" height="32" rx="9" fill="${RD}"/><path d="M55 130 Q58 154 88 152" stroke="${H}" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="91" cy="152" r="5.5" fill="${RD}"/>${wave?`<g class="wave"><path d="M178 226 Q204 196 200 156" stroke="${TOP}" stroke-width="24" stroke-linecap="round" fill="none"/><circle cx="200" cy="146" r="14" fill="${S}"/></g>`:''}</svg>`;
+$('#g1').innerHTML=girl(true);$('#g2').innerHTML=girl(true);
+addEventListener('pointermove',e=>{if(RM)return;$$('.pp').forEach(p=>{const r=p.ownerSVGElement.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)return;const k=r.width/220,dx=e.clientX-(r.left+p.dataset.cx*k),dy=e.clientY-(r.top+p.dataset.cy*k),d=Math.hypot(dx,dy)||1,m=Math.min(3.2,d/40);p.setAttribute('transform',`translate(${dx/d*m} ${dy/d*m})`)})});
+
+/* content */
+const jobs=[
+ {t:'Customer Service & E-commerce Operations Specialist',w:'Rocket Footwear, Egypt',now:1,p:['Facebook & Instagram inbox and comments','Order confirmation, returns and exchanges','Courier coordination with Bosta, recovering refused orders','Daily collection, inventory and weekly reports in Excel','Amazon listings and a size & fit guide per product']},
+ {t:'E-commerce & Digital Marketing Specialist',w:'Saudi Arabia-based online stores · remote',p:['Product listings with accurate titles, descriptions, prices and images','Categories and consistent catalog content','Online marketing support, data entry and records']},
+ {t:'Customer Support & Social Media Moderator',w:'Develop marketing agency, Cairo',p:['Timely, professional replies on social media','Comment moderation across platforms','Stories and captions aligned with content strategy']},
+ {t:'Social Media Manager',w:'Social media content',p:['Content calendar for posts and stories','Designed posts, stories and promo visuals','Managed customer messages and comments']},
+ {t:'Graphic Designer',w:'Freelance',p:['Restaurant menus, logos and branding','Visual identities and social designs on brand']},
+ {t:'Document Formatting Specialist',w:'Freelance',p:['PDF to fully formatted, editable Word','Arabic and Farsi documents to client style guides, with macros']},
+ {t:'ICT Teacher',w:'Capital International School, Tanta',p:['ICT lessons, presentations and interactive activities','Worked with the school media team']}
+];
+$('#track').innerHTML=jobs.map(j=>`<article class="job">${j.now?'<span class="now">Now</span>':''}<b>${j.t}</b><div class="w">${j.w}</div><ul>${j.p.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+
+const sheet=$('#sheet'),cells=[];for(let i=0;i<48;i++){const r=Math.floor(i/6),a=.18+i*.009;cells.push(`<div class="cell${r===0?' h':''}" data-r="${a.toFixed(3)},${(a+.06).toFixed(3)}" style="--w:${r===0?50:30+(i*37)%55}%"></div>`)}
+sheet.insertAdjacentHTML('afterbegin',cells.join(''));
+$('#chart').innerHTML=[30,45,38,60,72,88].map((h,i)=>`<i data-r="${(.66+i*.04).toFixed(2)},${(.76+i*.04).toFixed(2)}" style="--h:${h}%"></i>`).join('');
+
+const words=['Customer service','Social media','Amazon listings','Order management','Photoshop','Illustrator','Canva','Excel reports','Community','Content calendars','Brand identity','Menu design'];
+$$('.krow').forEach((r,i)=>{const w=[...words.slice(i*4),...words.slice(0,i*4)];r.innerHTML=[...w,...w].map(x=>`<span>${x}</span>`).join('')});
+
+$('#talkw').innerHTML=[...`LET'S TALK`].map((c,i)=>c===' '?'<i style="width:.3em"></i>':`<i data-r="${(i*.04).toFixed(2)},${(.25+i*.04).toFixed(2)}">${c}</i>`).join('');
+
+/* dots */
+const named=$$('[data-name]');
+$('#dots').innerHTML=named.map(s=>`<a href="#${s.id}" aria-label="${s.dataset.name}" title="${s.dataset.name}"></a>`).join('');
+const dots=$$('#dots a');
+
+/* scroll engine */
+const scenes=$$('.scene').map(s=>({s,els:[...s.querySelectorAll('[data-r]')].map(el=>{const [a,b]=el.dataset.r.split(',').map(Number);return{el,a,b,last:-1}})}));
+const track=$('#track'),krows=$$('.krow');
+function measure(){track.style.setProperty('--dist',Math.max(0,track.scrollWidth-innerWidth)+'px')}
+let vel=0,lastY=scrollY;
+function frame(){
+  const y=scrollY;vel+=((y-lastY)-vel)*.2;lastY=y;
+  for(const {s,els} of scenes){
+    const r=s.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)continue;
+    const p=RM?1:clamp(-r.top/(r.height-innerHeight||1));s.style.setProperty('--p',p.toFixed(4));
+    for(const o of els){const t=RM?1:clamp((p-o.a)/(o.b-o.a));if(Math.abs(t-o.last)>.001){o.el.style.setProperty('--t',t.toFixed(3));o.el.classList.toggle('full',t>.98);o.last=t}}
+  }
+  if(!RM)krows.forEach(k=>{const r=k.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;k.style.transform=`translateX(${(r.top-innerHeight)*.5*k.dataset.s-(k.dataset.s>0?0:innerWidth*.6)}px) skewX(${Math.max(-12,Math.min(12,vel*-.4))}deg)`});
+  let cur=0;named.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.5)cur=i});dots.forEach((d,i)=>d.classList.toggle('on',i===cur));
+  requestAnimationFrame(frame);
+}
+const resizeObs=new ResizeObserver(measure);resizeObs.observe(document.body);measure();
+requestAnimationFrame(frame);
+
+/* loader */
+const load=$('#load'),cnt=$('#cnt');
+if(RM){load.remove()}else{let n=0;const t0=performance.now();(function tick(now){n=Math.min(100,Math.round((now-t0)/14));cnt.textContent=n;if(n<100)requestAnimationFrame(tick);else setTimeout(()=>{load.classList.add('out');setTimeout(()=>load.remove(),1000)},250)})(t0);
+  $$('.hero h1 i').forEach(i=>{i.style.animationDelay=(1.75+parseFloat(i.style.animationDelay||0))+'s'})}
+}
+</script>
+</body>
+</html>
